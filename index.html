@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashrika — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --forest:   #2a4231;
+      --moss:     #4a6741;
+      --sage:     #8aab6e;
+      --dapple:   #b8c87e;
+      --cream:    #f0ede6;
+      --parchment:#e6e0d4;
+      --ink:      #1a2418;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      mix-blend-mode: normal;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(240,237,230,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42,66,49,0.12);
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cream);
+      font-weight: 300;
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-logo { color: var(--forest); }
+    .nav-links { display: flex; gap: 2.4rem; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--cream);
+      opacity: 0.85;
+      transition: color 0.4s, opacity 0.3s;
+    }
+    nav.scrolled .nav-links a { color: var(--forest); }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.14); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(20,38,22,0.38) 0%,
+        rgba(30,52,28,0.22) 40%,
+        rgba(15,28,15,0.55) 100%
+      );
+    }
+    /* animated light dapples */
+    .dapple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(220,240,160,0.13);
+      filter: blur(40px);
+      animation: drift linear infinite;
+      pointer-events: none;
+    }
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.6; }
+      50%  { transform: translate(30px, -20px) scale(1.1); opacity: 0.9; }
+      100% { transform: translate(-10px, 10px) scale(0.95); opacity: 0.6; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      letter-spacing: 0.5em;
+      color: var(--dapple);
+      opacity: 0;
+      animation: fadeUp 1.2s 0.4s forwards ease-out;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(4rem, 13vw, 11rem);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 0.9;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 1.4s 0.7s forwards ease-out;
+      text-transform: uppercase;
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.7);
+      font-style: italic;
+      opacity: 0;
+      animation: fadeUp 1.4s 1.1s forwards ease-out;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 2s forwards ease-out;
+      cursor: pointer;
+    }
+    .hero-scroll span {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.6);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(240,237,230,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { transform: scaleY(1); opacity: 0.6; }
+      50% { transform: scaleY(0.5); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 7rem 2rem;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--forest);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-inner {
+      max-width: 800px;
+      text-align: center;
+    }
+    .about-inner .section-label { text-align: center; }
+    .about-text {
+      margin-top: 1.8rem;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      line-height: 1.85;
+      color: var(--forest);
+      font-weight: 300;
+    }
+    .about-text em { font-style: italic; color: var(--moss); }
+    .kanji-deco {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 5rem;
+      color: rgba(42,66,49,0.07);
+      line-height: 1;
+      margin-top: 2.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* ── WORK ── */
+    #work {
+      background: var(--parchment);
+      padding: 7rem 3rem;
+    }
+    .work-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .work-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--forest);
+    }
+    .work-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(20,38,22,0.9) 100%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .work-card:hover::after { opacity: 1; }
+    .work-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s ease;
+      filter: saturate(0.9);
+    }
+    .work-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.1);
+    }
+    .card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 1.6rem 1.6rem 1.8rem;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .work-card:hover .card-info { transform: translateY(0); opacity: 1; }
+    .card-info h3 {
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .card-info p {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      color: var(--dapple);
+      margin-top: 0.25rem;
+      font-style: italic;
+    }
+
+    /* first card spans 2 rows */
+    .work-card:first-child {
+      grid-row: span 2;
+    }
+    .work-card:first-child img {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 500px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sage), transparent);
+      opacity: 0.4;
+      margin: 0 auto;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+    .service-item { border-top: 1px solid rgba(42,66,49,0.2); padding-top: 1.2rem; }
+    .service-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--sage);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--moss);
+      font-style: italic;
+    }
+    @media (max-width: 800px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── CAROUSEL SECTION ── */
+    #carousels {
+      background: var(--parchment);
+      padding: 7rem 3rem;
+    }
+    .carousel-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+    }
+    .carousel-track-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-slide {
+      flex: 0 0 calc(100% / 3);
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: opacity 0.3s;
+    }
+    .carousel-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+      filter: saturate(0.92);
+    }
+    .carousel-slide:hover img { transform: scale(1.04); filter: saturate(1); }
+    .carousel-controls {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      justify-content: flex-end;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(42,66,49,0.3);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s, border-color 0.3s;
+      color: var(--forest);
+    }
+    .carousel-btn:hover { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+    .carousel-btn svg { width: 16px; height: 16px; }
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+    .c-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(42,66,49,0.2);
+      transition: background 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .c-dot.active { background: var(--forest); transform: scale(1.3); }
+    @media (max-width: 800px) {
+      .carousel-slide { flex: 0 0 calc(100% / 2); }
+      #carousels { padding: 5rem 1.5rem; }
+    }
+    @media (max-width: 500px) {
+      .carousel-slide { flex: 0 0 100%; }
+    }
+
+
+    #ai-visuals {
+      background: var(--forest);
+      padding: 7rem 3rem;
+    }
+    #ai-visuals .section-label { color: var(--dapple); }
+    #ai-visuals .section-title { color: var(--cream); }
+    .ai-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .ai-header-sub {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: rgba(240,237,230,0.45);
+      max-width: 340px;
+      line-height: 1.7;
+    }
+    .ai-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+    }
+    .ai-item {
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .ai-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s;
+      filter: saturate(0.85) brightness(0.95);
+    }
+    .ai-item:hover img { transform: scale(1.07); filter: saturate(1.1) brightness(1.05); }
+    .ai-item:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+    .ai-item:nth-child(1) img { aspect-ratio: 4/5; height: 100%; min-height: 400px; }
+    .ai-item:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .ai-item:nth-child(2) img { aspect-ratio: 1; }
+    .ai-item:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .ai-item:nth-child(3) img { aspect-ratio: 1; }
+    .ai-item:nth-child(4) { grid-column: 3 / 5; grid-row: 1; }
+    .ai-item:nth-child(4) img { aspect-ratio: 16/9; }
+    .ai-item:nth-child(5) { grid-column: 3; grid-row: 2; }
+    .ai-item:nth-child(5) img { aspect-ratio: 1; }
+    .ai-item:nth-child(6) { grid-column: 4; grid-row: 2; }
+    .ai-item:nth-child(6) img { aspect-ratio: 1; }
+    .ai-item:nth-child(7) { grid-column: 1 / 5; grid-row: 3; }
+    .ai-item:nth-child(7) img { aspect-ratio: 21/7; width: 100%; object-position: center 40%; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15,25,15,0.93);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 2rem; color: rgba(240,237,230,0.5);
+      cursor: pointer; line-height: 1;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: var(--cream); }
+    @media (max-width: 800px) {
+      .ai-grid { grid-template-columns: repeat(2, 1fr); }
+      .ai-item:nth-child(n) { grid-column: auto; grid-row: auto; }
+      .ai-item:nth-child(n) img { aspect-ratio: 1 !important; min-height: auto !important; }
+      #ai-visuals { padding: 5rem 1.5rem; }
+    }
+
+    /* ── COLLABORATIONS ── */
+    #collabs {
+      background: var(--parchment);
+      padding: 7rem 3rem;
+    }
+    .collab-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+    }
+    .collab-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 0.7rem;
+    }
+    /* col-5 (crochet bag) = featured hero, right side tall */
+    .collab-item { overflow: hidden; cursor: zoom-in; }
+    .collab-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s;
+      filter: saturate(0.9);
+    }
+    .collab-item:hover img { transform: scale(1.06); filter: saturate(1.05); }
+
+    /* Layout — 8 images, fairy necklace (5) is the tall hero */
+    .collab-item:nth-child(1) { grid-column: 1 / 5; grid-row: 1; }
+    .collab-item:nth-child(1) img { aspect-ratio: 3/4; }
+    .collab-item:nth-child(2) { grid-column: 5 / 9; grid-row: 1; }
+    .collab-item:nth-child(2) img { aspect-ratio: 1; }
+    .collab-item:nth-child(3) { grid-column: 1 / 5; grid-row: 2; }
+    .collab-item:nth-child(3) img { aspect-ratio: 4/3; }
+    .collab-item:nth-child(4) { grid-column: 5 / 9; grid-row: 2; }
+    .collab-item:nth-child(4) img { aspect-ratio: 3/4; }
+    /* FEATURED: fairy necklace — full right column, rows 1–3 */
+    .collab-item:nth-child(5) { grid-column: 9 / 13; grid-row: 1 / 4; }
+    .collab-item:nth-child(5) img { aspect-ratio: auto; height: 100%; min-height: 620px; object-position: center top; }
+    .collab-item:nth-child(6) { grid-column: 1 / 5; grid-row: 3; }
+    .collab-item:nth-child(6) img { aspect-ratio: 3/4; }
+    .collab-item:nth-child(7) { grid-column: 5 / 9; grid-row: 3; }
+    .collab-item:nth-child(7) img { aspect-ratio: 1; }
+    /* crochet bag — full width bottom strip */
+    .collab-item:nth-child(8) { grid-column: 1 / 13; grid-row: 4; }
+    .collab-item:nth-child(8) img { aspect-ratio: 21/8; width: 100%; object-position: center 30%; }
+
+    @media (max-width: 800px) {
+      .collab-grid { grid-template-columns: repeat(2, 1fr); }
+      .collab-item:nth-child(n) { grid-column: auto; grid-row: auto; }
+      .collab-item:nth-child(n) img { aspect-ratio: 1 !important; min-height: auto !important; }
+      #collabs { padding: 5rem 1.5rem; }
+    }
+
+    /* ── AI VISUALS 03 ── */
+    #ai-03 {
+      background: #0e1210;
+      padding: 7rem 3rem;
+    }
+    #ai-03 .section-label { color: var(--dapple); }
+    #ai-03 .section-title { color: var(--cream); }
+    .ai03-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .ai03-header-sub {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: rgba(240,237,230,0.35);
+      max-width: 300px;
+      line-height: 1.7;
+    }
+    .ai03-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .ai03-item {
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .ai03-item img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s;
+      filter: saturate(0.85) contrast(1.05);
+    }
+    .ai03-item:hover img { transform: scale(1.04); filter: saturate(1) contrast(1.08); }
+    @media (max-width: 600px) {
+      .ai03-grid { grid-template-columns: 1fr; }
+      .ai03-item img { aspect-ratio: 3/4; }
+      #ai-03 { padding: 5rem 1.5rem; }
+    }
+
+    /* ── DESIGNS ── */
+    #designs {
+      background: var(--cream);
+      padding: 7rem 3rem;
+    }
+    .designs-header {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+    .design-video-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #000;
+    }
+    .design-video-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 600px;
+      object-fit: cover;
+    }
+    .design-sub-label { max-width: 1200px; margin: 0 auto; }
+    #designs .carousel-track-wrapper { max-width: 1200px; margin: 1.5rem auto 0; }
+    .design-static-grid {
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .design-static-item {
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .design-static-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .design-static-item:hover img { transform: scale(1.04); }
+    @media (max-width: 600px) {
+      .design-static-grid { grid-template-columns: 1fr; }
+      #designs { padding: 5rem 1.5rem; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 5rem 3rem 3rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .footer-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--dapple);
+      letter-spacing: 0.3em;
+      margin-bottom: 2.5rem;
+    }
+    .footer-tagline {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(240,237,230,0.5);
+      letter-spacing: 0.08em;
+      margin-bottom: 3rem;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,237,230,0.3);
+      text-transform: uppercase;
+    }
+
+    /* ── WEBSITES ── */
+    #websites {
+      background: var(--cream);
+      padding: 7rem 3rem;
+    }
+    .websites-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .site-cards {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 2.5rem;
+    }
+    .site-card {
+      background: var(--parchment);
+      border: 1px solid rgba(42,66,49,0.1);
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .site-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(42,66,49,0.13);
+    }
+    .browser-bar {
+      background: var(--forest);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .browser-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(240,237,230,0.2);
+    }
+    .browser-url {
+      flex: 1;
+      background: rgba(240,237,230,0.1);
+      border-radius: 3px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: rgba(240,237,230,0.6);
+      font-family: 'Courier New', monospace;
+      margin-left: 0.4rem;
+    }
+    .site-preview {
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+      background: var(--forest);
+    }
+    .site-preview iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(0.5);
+      transform-origin: top left;
+      border: none;
+      pointer-events: none;
+    }
+    .site-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+    }
+    .site-info {
+      padding: 1.6rem 1.8rem 2rem;
+    }
+    .site-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+    .site-name {
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+    .site-desc {
+      font-size: 0.95rem;
+      color: var(--moss);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.4rem;
+    }
+    .site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--forest);
+      text-decoration: none;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .site-link:hover { color: var(--moss); border-color: var(--moss); }
+    .site-link svg { transition: transform 0.3s; }
+    .site-link:hover svg { transform: translate(3px, -3px); }
+
+    @media (max-width: 800px) {
+      .site-cards { grid-template-columns: 1fr; }
+      #websites { padding: 5rem 1.5rem; }
+    }
+
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.4rem; }
+      .work-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .work-card:first-child { grid-row: span 1; }
+      .work-card:first-child img { min-height: auto; }
+      #work { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">Ashrika</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#websites">Websites</a>
+      <a href="#ai-visuals">AI 01</a>
+      <a href="#collabs">AI 02</a>
+      <a href="#ai-03">AI 03</a>
+      <a href="#carousels">Carousels</a>
+      <a href="#designs">Designs</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <!-- dappled light blobs -->
+    <div class="dapple" style="width:300px;height:300px;top:15%;left:20%;animation-duration:9s;"></div>
+    <div class="dapple" style="width:180px;height:180px;top:55%;left:65%;animation-duration:12s;animation-delay:-4s;"></div>
+    <div class="dapple" style="width:220px;height:220px;top:30%;left:75%;animation-duration:7s;animation-delay:-2s;"></div>
+    <div class="dapple" style="width:140px;height:140px;top:70%;left:30%;animation-duration:11s;animation-delay:-6s;"></div>
+
+    <img src="images/banner.png" alt="Sunlight through forest canopy" class="hero-img" />
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Ashrika</h1>
+      <p class="hero-sub">Graphic Designer &nbsp;·&nbsp; Brand Identity &nbsp;·&nbsp; Visual Storytelling</p>
+    </div>
+
+    <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="reveal">
+        <p class="section-label">Hello — I'm Ashrika</p>
+        <h2 class="section-title">Designer. Storyteller.<br>Brand Builder.</h2>
+      </div>
+      <p class="about-text reveal" style="transition-delay:0.15s">
+        I'm a graphic designer and creative strategist who believes great brands are built on
+        <em>clarity, intention, and beauty</em>. From visual identity to AI-directed imagery,
+        I craft work that feels considered — never generic.
+      </p>
+
+      <div class="services-grid reveal" style="transition-delay:0.3s">
+        <div class="service-item">
+          <span class="service-num">01</span>
+          <h3 class="service-title">Brand Identity</h3>
+          <p class="service-desc">Logos, visual systems, typography & color — everything a brand needs to look and feel cohesive.</p>
+        </div>
+        <div class="service-item">
+          <span class="service-num">02</span>
+          <h3 class="service-title">AI Visuals</h3>
+          <p class="service-desc">AI-directed product & lifestyle imagery. I art-direct and prompt to create visuals that look intentional, not algorithmic.</p>
+        </div>
+        <div class="service-item">
+          <span class="service-num">03</span>
+          <h3 class="service-title">Social Content</h3>
+          <p class="service-desc">Carousels, infographics, and branded content for Instagram and beyond — designed to stop the scroll.</p>
+        </div>
+        <div class="service-item">
+          <span class="service-num">04</span>
+          <h3 class="service-title">Web Design</h3>
+          <p class="service-desc">Clean, purposeful websites built to match your brand — from concept to a live Vercel deployment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-header reveal">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Visual Identity<br><em style="color:var(--sage);font-size:0.85em;">Komorebi — Matcha Brand</em></h2>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card reveal" style="transition-delay:0.1s">
+        <img src="images/poster.png" alt="Komorebi Poster" />
+        <div class="card-info">
+          <h3>Brand Poster</h3>
+          <p>Komorebi · Art Direction</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal" style="transition-delay:0.25s">
+        <img src="images/logo-light.png" alt="Komorebi Logo — Light" />
+        <div class="card-info">
+          <h3>Logo Mark</h3>
+          <p>Komorebi · Light Version</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal" style="transition-delay:0.4s">
+        <img src="images/logo-dark.png" alt="Komorebi Logo — Dark" />
+        <div class="card-info">
+          <h3>Logo Mark</h3>
+          <p>Komorebi · Dark Version</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WEBSITES -->
+  <section id="websites">
+    <div class="websites-header reveal">
+      <p class="section-label">Web Design & Development</p>
+      <h2 class="section-title">Websites</h2>
+    </div>
+
+    <div class="site-cards">
+      <div class="site-card reveal">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">v0-waen.vercel.app</div>
+        </div>
+        <div class="site-preview">
+          <iframe src="https://v0-waen.vercel.app" title="WAEN Digital Marketing Agency" loading="lazy" scrolling="no"></iframe>
+          <div class="site-preview-overlay"></div>
+        </div>
+        <div class="site-info">
+          <p class="site-tag">Website Design</p>
+          <h3 class="site-name">WAEN.</h3>
+          <p class="site-desc">A strategy-first digital marketing agency — bold, dark, and built to dominate.</p>
+          <a href="https://v0-waen.vercel.app" target="_blank" rel="noopener" class="site-link">
+            Visit Live Site
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="site-card reveal" style="transition-delay:0.2s">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">aetherive.vercel.app</div>
+        </div>
+        <div class="site-preview">
+          <iframe src="https://aetherive.vercel.app" title="Aetherive Digital Marketing" loading="lazy" scrolling="no"></iframe>
+          <div class="site-preview-overlay"></div>
+        </div>
+        <div class="site-info">
+          <p class="site-tag">Website Design</p>
+          <h3 class="site-name">Aetherive.</h3>
+          <p class="site-desc">Digital marketing for schools & local businesses — bridging local presence with digital magic.</p>
+          <a href="https://aetherive.vercel.app" target="_blank" rel="noopener" class="site-link">
+            Visit Live Site
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- AI VISUALS -->
+  <section id="ai-visuals">
+    <div class="ai-header">
+      <div class="reveal">
+        <p class="section-label">AI-Generated Imagery · 01</p>
+        <h2 class="section-title">Brand Visuals<br>— Komorebi</h2>
+      </div>
+      <p class="ai-header-sub reveal">AI-directed product visuals crafted for the Komorebi matcha brand — ceremonial grade, Uji, Japan.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-item reveal" onclick="openLightbox(this)"><img src="images/ai-1.png" alt="Komorebi iced matcha latte" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.1s" onclick="openLightbox(this)"><img src="images/ai-2.png" alt="Matcha ceremony setup" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.15s" onclick="openLightbox(this)"><img src="images/ai-3.png" alt="Komorebi gift set" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.2s" onclick="openLightbox(this)"><img src="images/ai-4.png" alt="Matcha gift set close-up" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.25s" onclick="openLightbox(this)"><img src="images/ai-5.png" alt="Komorebi tin box" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.3s" onclick="openLightbox(this)"><img src="images/ai-6.png" alt="Matcha powder jars" /></div>
+      <div class="ai-item reveal" style="transition-delay:0.35s" onclick="openLightbox(this)"><img src="images/ai-7.png" alt="Matcha whisk bowl" /></div>
+    </div>
+  </section>
+
+  <!-- COLLABORATIONS -->
+  <section id="collabs">
+    <div class="collab-header reveal">
+      <p class="section-label">AI-Generated Imagery · 02</p>
+      <h2 class="section-title">AI Visuals<br><em style="color:var(--sage);font-size:0.85em;">Brand Collaborations</em></h2>
+    </div>
+    <div class="collab-grid">
+      <div class="collab-item reveal" style="transition-delay:0.05s" onclick="openLightbox(this)">
+        <img src="images/col-1.png" alt="Gold layered necklace" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.1s" onclick="openLightbox(this)">
+        <img src="images/col-2.png" alt="Beaded hat" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.15s" onclick="openLightbox(this)">
+        <img src="images/col-3.png" alt="Gold necklace on mannequin" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.2s" onclick="openLightbox(this)">
+        <img src="images/col-4.png" alt="Silver hoop earrings and fairy necklace" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.25s" onclick="openLightbox(this)">
+        <img src="images/col-5.png" alt="Fairy pearl necklace" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.3s" onclick="openLightbox(this)">
+        <img src="images/col-6.png" alt="Pink pearl bracelet" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.35s" onclick="openLightbox(this)">
+        <img src="images/col-7.png" alt="Pastel beaded bracelet" />
+      </div>
+      <div class="collab-item reveal" style="transition-delay:0.4s" onclick="openLightbox(this)">
+        <img src="images/col-8.png" alt="Crochet tote bag styled" />
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="divider" style="background:linear-gradient(90deg,transparent,#2a4231,transparent);"></div>
+
+  <!-- AI VISUALS 03 -->
+  <section id="ai-03">
+    <div class="ai03-header">
+      <div class="reveal">
+        <p class="section-label">AI-Generated Imagery · 03</p>
+        <h2 class="section-title">Fashion<br>Visuals</h2>
+      </div>
+      <p class="ai03-header-sub reveal">Editorial AI imagery — fashion & styling direction.</p>
+    </div>
+    <div class="ai03-grid">
+      <div class="ai03-item reveal" onclick="openLightbox(this)">
+        <img src="images/ai3-1.png" alt="Fashion editorial 01" />
+      </div>
+      <div class="ai03-item reveal" style="transition-delay:0.15s" onclick="openLightbox(this)">
+        <img src="images/ai3-2.png" alt="Fashion editorial 02" />
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="background:linear-gradient(90deg,transparent,#2a4231,transparent);"></div>
+
+  <!-- CAROUSELS -->
+  <section id="carousels">
+    <div class="carousel-header reveal">
+      <p class="section-label">Social Media Content</p>
+      <h2 class="section-title">Carousels<br><em style="color:var(--sage);font-size:0.85em;">WAEN Marketing</em></h2>
+    </div>
+    <div class="carousel-track-wrapper reveal" style="transition-delay:0.2s">
+      <div class="carousel-track" id="carTrack">
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-1.png" alt="Carousel slide 1" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-2.png" alt="Carousel slide 2" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-3.png" alt="Carousel slide 3" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-4.png" alt="Carousel slide 4" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-5.png" alt="Carousel slide 5" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-6.png" alt="Carousel slide 6" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-7.png" alt="Carousel slide 7" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/car-8.png" alt="Carousel slide 8" /></div>
+      </div>
+      <div class="carousel-dots" id="carDots"></div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="carPrev" aria-label="Previous">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <button class="carousel-btn" id="carNext" aria-label="Next">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DESIGNS -->
+  <section id="designs">
+    <div class="designs-header">
+      <div class="reveal">
+        <p class="section-label">Graphic Design</p>
+        <h2 class="section-title">Designs</h2>
+      </div>
+    </div>
+
+    <!-- Video -->
+    <div class="design-video-wrap reveal" style="transition-delay:0.1s">
+      <video src="video-1.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <!-- Dear Santa carousel -->
+    <div class="design-sub-label reveal" style="transition-delay:0.15s">
+      <p class="section-label" style="margin-top:3rem;">Dear Sa1nta — Carousel</p>
+    </div>
+    <div class="carousel-track-wrapper reveal" style="transition-delay:0.2s">
+      <div class="carousel-track" id="carTrack2">
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-1.png" alt="Dear Santa 1" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-2.png" alt="Dear Santa 2" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-3.png" alt="Dear Santa 3" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-4.png" alt="Dear Santa 4" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-5.png" alt="Dear Santa 5" /></div>
+        <div class="carousel-slide" onclick="openLightbox(this)"><img src="images/ds-6.png" alt="Dear Santa 6" /></div>
+      </div>
+      <div class="carousel-dots" id="carDots2"></div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="car2Prev" aria-label="Previous">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <button class="carousel-btn" id="car2Next" aria-label="Next">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Static designs grid -->
+    <div class="design-sub-label reveal" style="transition-delay:0.15s;margin-top:3rem;">
+      <p class="section-label">Posters & Brand Graphics</p>
+    </div>
+    <div class="design-static-grid reveal" style="transition-delay:0.2s">
+      <div class="design-static-item" onclick="openLightbox(this)">
+        <img src="images/design-1.png" alt="Lhosar poster" />
+      </div>
+      <div class="design-static-item" onclick="openLightbox(this)">
+        <img src="images/design-2.png" alt="Valuxe accessories" />
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&#215;</span>
+    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+
+  <footer>
+    <div class="footer-logo reveal">Ashrika</div>
+    <p class="footer-tagline reveal">Graphic Designer · Brand Identity</p>
+    <div class="divider" style="max-width:200px;margin:0 auto 2rem;"></div>
+    <p class="footer-copy">© 2025 Ashrika. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Carousel
+    (function() {
+      const track = document.getElementById('carTrack');
+      const dotsEl = document.getElementById('carDots');
+      if (!track) return;
+      const slides = track.querySelectorAll('.carousel-slide');
+      let visible = window.innerWidth <= 500 ? 1 : window.innerWidth <= 800 ? 2 : 3;
+      let current = 0;
+      const total = slides.length;
+      const maxIdx = total - visible;
+
+      // build dots
+      for (let i = 0; i <= maxIdx; i++) {
+        const d = document.createElement('span');
+        d.className = 'c-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(d);
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(idx, maxIdx));
+        const pct = (current / total) * 100;
+        track.style.transform = `translateX(-${pct}%)`;
+        dotsEl.querySelectorAll('.c-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+      }
+
+      track.style.transition = 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94)';
+      track.style.display = 'flex';
+
+      document.getElementById('carNext').addEventListener('click', () => goTo(current + 1));
+      document.getElementById('carPrev').addEventListener('click', () => goTo(current - 1));
+    })();
+
+    // Carousel 2 — Dear Santa
+    (function() {
+      const track = document.getElementById('carTrack2');
+      const dotsEl = document.getElementById('carDots2');
+      if (!track) return;
+      const slides = track.querySelectorAll('.carousel-slide');
+      let visible = window.innerWidth <= 500 ? 1 : window.innerWidth <= 800 ? 2 : 3;
+      let current = 0;
+      const total = slides.length;
+      const maxIdx = total - visible;
+      for (let i = 0; i <= maxIdx; i++) {
+        const d = document.createElement('span');
+        d.className = 'c-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goTo2(i));
+        dotsEl.appendChild(d);
+      }
+      function goTo2(idx) {
+        current = Math.max(0, Math.min(idx, maxIdx));
+        track.style.transform = `translateX(-${(current / total) * 100}%)`;
+        dotsEl.querySelectorAll('.c-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+      }
+      track.style.transition = 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94)';
+      track.style.display = 'flex';
+      document.getElementById('car2Next').addEventListener('click', () => goTo2(current + 1));
+      document.getElementById('car2Prev').addEventListener('click', () => goTo2(current - 1));
+    })();
+
+
+    function openLightbox(el) {
+      const src = el.querySelector('img').src;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
